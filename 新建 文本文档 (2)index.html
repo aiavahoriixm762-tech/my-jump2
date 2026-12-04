@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>加载中...</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #f7f8fa;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+    .status {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #ff5000;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #f2f3f5;
+      color: #333;
+    }
+    .tip {
+      font-size: 12px;
+      color: #999;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .wechat-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      z-index: 9999;
+      padding: 24px;
+      text-align: right;
+    }
+    .wechat-mask.show {
+      display: block;
+    }
+    .wechat-arrow {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .wechat-box {
+      max-width: 300px;
+      margin-left: auto;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="wechatMask" class="wechat-mask">
+    <div class="wechat-arrow">↗</div>
+    <div class="wechat-box">
+      <strong>请在浏览器中打开</strong><br />
+      微信内无法直接唤起淘宝，请点击右上角 <strong>“···”</strong>，选择 <strong>“在浏览器打开”</strong>。
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="statusText" class="status">正在准备唤起淘宝容器...</div>
+    <div id="descText" class="desc">
+      第一步将先唤起淘宝进行加载；当你返回当前页面后，将自动跳转至最终链接。
+    </div>
+
+    <button id="btnStep1" class="btn btn-primary" type="button">1. 立即唤起淘宝容器</button>
+    <button id="btnStep2" class="btn btn-secondary" type="button">2. 返回后未自动跳转？点此前往最终链接</button>
+
+    <div class="tip">若在微信内无法直接唤起，请点击右上角选择“在浏览器打开”。</div>
+  </div>
+
+  <script>
+    const FIRST_WAKE_URL = "https://b.mashort.cn/ulk/taobao?smburl=tbopen%3A%2F%2Fm.taobao.com%2Ftbopen%2Findex.html%3Fh5Url%3Dhttps%253A%252F%252Fm.tb.cn%252Fh.jrrC81E%26action%3Dali.open.nav%26module%3Dh5%26bootImage%3D0%26source%3Dslk_dp";
+
+    const FINAL_TARGET_URL = "
